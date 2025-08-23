@@ -1,4 +1,6 @@
-<?php ?>
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -54,6 +56,7 @@
         <input type="submit" name="login" value="login">
     </form> -->
 
+    <!-- <a href="home.php">This goes to Home Page</a> -->
 
 </body>
 
@@ -146,3 +149,21 @@
 // } else {
 //     echo "I don't know your favorite food";
 // }
+
+
+// $_SESSION["username"] = "BroCode";
+// $_SESSION["password"] = "pizza123";
+
+// echo "<br>" . $_SESSION["username"] . "<br>";
+// echo $_SESSION["password"] . "<br>";
+
+
+
+$password = "pizza123";
+$hash = password_hash($password, PASSWORD_DEFAULT);
+
+if (password_verify("pizza123", $hash)) {
+    echo "You are logged in!";
+} else {
+    echo "Incorrect password!";
+}
